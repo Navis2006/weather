@@ -12,7 +12,7 @@ import 'package:video_yt/main.dart';
 void main() {
   testWidgets('Appbar title test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const HorizonsApp());
+    await tester.pumpWidget(HorizonsApp());
 
     // Verify that our counter starts at 0.
     expect(find.text('Horizons'), findsOneWidget);

@@ -1,7 +1,27 @@
 import 'package:flutter/material.dart';
+import 'package:splash_master/splash_master.dart';
 
 void main() {
-  runApp(HorizonsApp());
+  WidgetsFlutterBinding.ensureInitialized();
+  SplashMaster.initialize();
+  runApp(
+    MaterialApp(
+      home: SplashMaster.lottie(
+        source: AssetSource('assets/animations/weather.json'),
+        
+        // --- MEJORA 2: Usando 'const' ---
+        // Se añade 'const' porque HorizonsApp no cambiará.
+        nextScreen: HorizonsApp(), 
+
+
+        lottieConfig: LottieConfig(
+          width: 10,  
+          height: 10, 
+          fit: BoxFit.contain,
+        ),
+      ),
+    )
+  );
 }
 
 // TODO: Add a real image.
